@@ -17,7 +17,7 @@ Usage: build_blocklist.py [out.bin] [src ...]
       https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/ultimate-onlydomains.txt
 """
 import re
-import sys, os, math, urllib.request
+import sys, os, math, ssl, urllib.request
 
 HASH_BYTES = 5                          # 40-bit hashes -- must match firmware
 MASK = (1 << (HASH_BYTES * 8)) - 1
@@ -39,6 +39,12 @@ DEFAULT_SOURCES = [
 ADG = re.compile(r'^(@@)?\|\|([a-z0-9._-]+)\^?(\$.*)?$', re.I)
 
 ALLOW_MISSING = False
+
+# python.org's Python on macOS has no CA certificates until its "Install Certificates" script is run, so every
+# https download failed. Use the system's bundle then (update.py imports this module for the same reason).
+_ca = ssl.get_default_verify_paths()
+if not (_ca.cafile or _ca.capath) and os.path.exists('/etc/ssl/cert.pem'):
+    os.environ['SSL_CERT_FILE'] = '/etc/ssl/cert.pem'
 
 def fnv(b: bytes) -> int:
     h = FNV_OFFSET

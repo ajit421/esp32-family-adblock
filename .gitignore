@@ -5,6 +5,7 @@
 # macOS metadata
 .DS_Store
 ._*
+Icon[[:cntrl:]]
 
 # VS Code workspace file
 *.code-workspace

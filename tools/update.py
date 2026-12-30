@@ -13,6 +13,8 @@ installs firmware over Wi-Fi when the partition layout has two app slots.
 import argparse, base64, datetime, getpass, json, os, re, shutil, subprocess, sys, tempfile, time
 import urllib.error, urllib.request, uuid
 
+import build_blocklist  # noqa: F401  (sets up HTTPS certificates on macOS)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 BUILD_SCRIPT = os.path.join(REPO, "tools", "build_blocklist.py")
@@ -316,7 +318,7 @@ def menu(host):
                 dry_run_all(sources, presets)
             elif c == "q":
                 return
-        except SystemExit as e:                # keep the menu running after an error
+        except (SystemExit, OSError) as e:     # keep the menu running after an error (OSError: no network, missing file)
             print(f"  ! {e}")
 
 
