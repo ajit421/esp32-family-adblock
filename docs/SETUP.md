@@ -239,7 +239,7 @@ Needed only if the ESP32 no longer starts or joins Wi-Fi, or to change the parti
 | **"too many wrong passwords"** | 5 wrong passwords lock your device out for 60 seconds. Wait a minute and log in again |
 | **A site or app does not work** | Lists → Test a domain. If it says *blocked*, add an exception. Quick check: Pause blocking for 5 min |
 | **Ads still show** | YouTube, Instagram and Hotstar in-app ads come from the same servers as the videos — DNS cannot block them. In Chrome/Edge turn off **Settings → Privacy → Use secure DNS**; on Android turn off **Private DNS**; otherwise those devices skip the blocker. Also check that RA Service is still **Off** on the router (section 4) |
-| **SERVFAIL keeps rising** | A DNS server is down or slow. Check the DNS tab stats; use the Recommended chain (300 / 250 / 250 / 700 ms) and check *Recent failures* on the DNS tab |
+| **SERVFAIL keeps rising** | A DNS server is down or slow. Check the DNS tab stats; use the Recommended chain (300 / 250 / 250 / 700 ms) and check *Recent* on the DNS tab |
 | **Everything is slow** | Same as above; also check the Wi-Fi signal (better than −70 dBm). Don't set Cloudflare timeouts below 250 ms: new names often need 230–300 ms, and shorter timeouts push them to slower backups |
 | **A mistyped address takes ~4 s to show an error** | Normal with this router: it re-asks "name does not exist" answers several times. The ESP32 answers in ~0.3 s; real websites are not affected |
 | **ESP32 keeps restarting** | System → *last start*: **brownout** = power supply too weak (use a better charger or cable); **crash** = note the time and the firmware version |

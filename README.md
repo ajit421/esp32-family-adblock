@@ -83,6 +83,10 @@ pio run -e esp32dev -t uploadfs
 pio device monitor                            # -> http://c3adblock.local
 ```
 
+**Mac with Apple Silicon:** `uploadfs` stops with *Bad CPU type in executable* (PlatformIO's `mklittlefs` is an Intel
+program) unless Rosetta is installed. You can skip it: flash the firmware, let the ESP32 join your Wi-Fi, then send the
+list with `python tools/update.py --preset ads+adult --upload`.
+
 If the upload cannot connect, hold the board's **BOOT / IO0** button until `Writing at…` appears. A single esptool
 command that writes everything (bootloader, partition table, firmware, filesystem) is in
 [docs/SETUP.md §8](docs/SETUP.md#8-usb-flashing-only-for-emergencies).

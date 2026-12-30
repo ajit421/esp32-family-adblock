@@ -23,6 +23,10 @@ Changes compared with the original project,
 
 ### Fixed
 - A router re-sending a lookup that is still in flight is no longer counted again in Live stats.
+- An upload request that is not `multipart/form-data` skipped the login check while its body was read, so a slow one
+  could stall DNS for the whole network. The connection is now closed at once.
+- List downloads work with python.org's Python on macOS (it failed with `CERTIFICATE_VERIFY_FAILED`).
+- The toolkit menu keeps running after a failed download or a missing firmware file.
 
 ## 1.0.0 — 2026-10-22
 

@@ -752,6 +752,8 @@ static bool requireAuth() {
 // Uploads check the login at UPLOAD_FILE_START. A failed check used to only set a flag, so the web server still read
 // the whole body: a fake upload sent slowly from any device on the Wi-Fi kept the single loop (and all DNS) busy.
 // Now the connection is closed at once; the page logs in through /auth before every upload.
+// A body that is not multipart/form-data never gets a FILE_START: the web server calls the upload handlers with
+// FILE_ABORTED instead and reads on, so they close the connection there too.
 static bool uploadAuth(const char* what) {
   if (web.header(CSRF_HEADER) == CSRF_VALUE && checkPassword()) return true;
   Serial.printf("[%s] upload without a valid login: connection closed\n", what); web.client().stop(); return false;
@@ -912,6 +914,7 @@ static void handleUpload() {
       Serial.printf("[ota] %s -> %u domains\n", upOk ? "OK" : "REJECTED", numHashes);
       break;
     case UPLOAD_FILE_ABORTED:
+      web.client().stop();                            // see uploadAuth(): a non-multipart body lands here, without a login
       if (!upAuthOk) break;
       if (upFile) upFile.close();
       LittleFS.remove("/blocklist.new"); reopenBlocklist();
@@ -949,6 +952,7 @@ static void handleMetaUpload() {
       else LittleFS.remove("/blocklist.json.new");
       break;
     case UPLOAD_FILE_ABORTED:
+      web.client().stop();                            // see uploadAuth()
       if (metaFile) metaFile.close();
       LittleFS.remove("/blocklist.json.new");
       break;
@@ -979,6 +983,7 @@ static void handleFwUpload() {
     if (Update.end(true)) Serial.printf("[fw-ota] %u bytes OK\n", u.totalSize);
     else Update.printError(Serial);
   } else if (u.status == UPLOAD_FILE_ABORTED) {
+    web.client().stop();                              // see uploadAuth()
     if (!fwAuthOk) return;
     Update.abort(); Serial.println("[fw-ota] aborted");
   }

@@ -93,7 +93,7 @@ tr.g td{background:#21262d;padding-top:10px}
 <section id=system>
 <h2>FIRMWARE UPDATE</h2>
 <div class=box id=fwota><form id=fwf><div class=row><input type=file id=fwb accept=.bin><button class=p>Install firmware</button><span id=fwmsg class=m></span></div></form>
-<div class=m>Pick <code>firmware.bin</code> from <code>.pio/build/esp32dev/</code> (or <code>tools/out/</code>). It is written to the spare slot and checked first, so a damaged upload is refused. If the new firmware crashes or restarts before it has answered a lookup, the device goes back to the previous one by itself. Max size <span id=fwmax></span>.</div></div>
+<div class=m>Pick <code>firmware.bin</code> from <code>.pio/build/esp32dev/</code>. It is written to the spare slot and checked first, so a damaged upload is refused. If the new firmware crashes or restarts before it has answered a lookup, the device goes back to the previous one by itself. Max size <span id=fwmax></span>.</div></div>
 <div class=box id=fwusb style=display:none>This partition layout has a single app slot, so firmware is flashed over USB: hold <b>IO0</b>, run esptool (see <code>SETUP.md</code>), and release IO0 as soon as writing starts.</div>
 <h2>DEVICE</h2><div class=box id=dev></div>
 <h2>WIFI</h2><div class=box><button onclick="if(confirm('Forget saved WiFi and reboot into the setup portal?'))forgetWifi()">Forget WiFi</button>
